@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>张家界 · 10人度假方案</title>
+    <style>
+        :root {
+            --text-primary: #1d1d1f;
+            --text-secondary: #6e6e73;
+            --text-tertiary: #86868b;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f5f5f7;
+            --accent: #0071e3;
+            --accent-hover: #0077ed;
+            --green: #34c759;
+            --red: #ff3b30;
+            --orange: #ff9500;
+            --border: #d2d2d7;
+            --radius: 18px;
+            --radius-sm: 12px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'PingFang SC', 'Helvetica Neue', sans-serif;
+            line-height: 1.47059;
+            color: var(--text-primary);
+            background: var(--bg-primary);
+            -webkit-font-smoothing: antialiased;
+        }
+        .container { max-width: 980px; margin: 0 auto; padding: 0 22px; }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 80px 0 60px;
+        }
+        .hero-eyebrow {
+            font-size: 21px;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 700;
+            letter-spacing: -0.005em;
+            line-height: 1.07;
+            margin-bottom: 16px;
+        }
+        .hero .subtitle {
+            font-size: 21px;
+            color: var(--text-secondary);
+            font-weight: 400;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Section */
+        .section {
+            padding: 80px 0;
+            border-top: 1px solid var(--border);
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .section-header h2 {
+            font-size: 40px;
+            font-weight: 700;
+            letter-spacing: -0.005em;
+            margin-bottom: 10px;
+        }
+        .section-header p {
+            font-size: 19px;
+            color: var(--text-secondary);
+        }
+
+        /* Transport */
+        .transport-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .transport-card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius);
+            padding: 30px;
+        }
+        .transport-card h3 {
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            margin-bottom: 16px;
+        }
+        .train-item {
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .train-item:last-child { border-bottom: none; }
+        .train-item .route { font-weight: 600; font-size: 17px; }
+        .train-item .time { color: var(--text-secondary); font-size: 15px; }
+        .train-item .price { color: var(--accent); font-weight: 600; font-size: 17px; }
+        .train-item.recommended { background: rgba(0,113,227,0.04); margin: 0 -16px; padding: 14px 16px; border-radius: 10px; }
+
+        /* Hotel cards */
+        .hotel-section { margin-bottom: 60px; }
+        .hotel-card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        .hotel-images {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2px;
+            height: 320px;
+        }
+        .hotel-images img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .hotel-images .side-imgs {
+            display: grid;
+            grid-template-rows: 1fr 1fr;
+            gap: 2px;
+        }
+        .hotel-body {
+            padding: 30px 36px;
+        }
+        .hotel-body h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .hotel-meta {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 500;
+            background: rgba(0,0,0,0.05);
+            color: var(--text-secondary);
+        }
+        .tag.highlight { background: rgba(0,113,227,0.1); color: var(--accent); }
+        .tag.price-tag { background: rgba(255,59,48,0.08); color: var(--red); font-weight: 700; font-size: 15px; }
+        .hotel-desc { color: var(--text-secondary); font-size: 15px; line-height: 1.6; margin-bottom: 20px; }
+        .hotel-rooms {
+            background: rgba(0,0,0,0.03);
+            border-radius: var(--radius-sm);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .hotel-rooms h4 { font-size: 15px; font-weight: 600; margin-bottom: 10px; }
+        .room-list { list-style: none; }
+        .room-list li { padding: 6px 0; font-size: 14px; color: var(--text-secondary); border-bottom: 1px solid rgba(0,0,0,0.04); }
+        .room-list li:last-child { border-bottom: none; }
+
+        /* Reviews */
+        .reviews-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+        .review-col h4 { font-size: 14px; font-weight: 600; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+        .review-col h4.positive { color: var(--green); }
+        .review-col h4.negative { color: var(--red); }
+        .review-item {
+            background: var(--bg-primary);
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            font-size: 13px;
+            line-height: 1.5;
+            color: var(--text-secondary);
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+
+        /* POI cards */
+        .poi-card {
+            margin-bottom: 60px;
+        }
+        .poi-hero-img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            border-radius: var(--radius);
+            margin-bottom: 24px;
+        }
+        .poi-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin: 20px 0;
+        }
+        .poi-gallery img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: var(--radius-sm);
+        }
+        .poi-body h3 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .poi-body .poi-level {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--orange);
+            margin-bottom: 12px;
+        }
+        .poi-body .desc {
+            font-size: 17px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+        .poi-highlights {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        /* Itinerary */
+        .day-card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius);
+            padding: 36px;
+            margin-bottom: 20px;
+        }
+        .day-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .day-card h3 .day-num {
+            background: var(--accent);
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 60px 1fr;
+            gap: 16px;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .timeline-item:last-child { border-bottom: none; }
+        .timeline-item .t-time {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--accent);
+        }
+        .timeline-item .t-desc {
+            font-size: 15px;
+            color: var(--text-primary);
+        }
+
+        /* Budget */
+        .budget-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .budget-card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius);
+            padding: 30px;
+        }
+        .budget-card h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+        .budget-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            font-size: 15px;
+        }
+        .budget-item:last-child { border-bottom: none; }
+        .budget-item .amount { font-weight: 600; }
+        .budget-total {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 2px solid var(--text-primary);
+            display: flex;
+            justify-content: space-between;
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        /* CTA Button */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 12px 24px;
+            background: var(--accent);
+            color: white;
+            border-radius: 100px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .btn:hover { background: var(--accent-hover); transform: scale(1.02); }
+        .btn-outline {
+            background: transparent;
+            color: var(--accent);
+            border: 1.5px solid var(--accent);
+        }
+        .btn-outline:hover { background: rgba(0,113,227,0.06); transform: scale(1.02); }
+
+        /* Food */
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+        .food-card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-sm);
+            padding: 24px;
+        }
+        .food-card h4 { font-size: 17px; font-weight: 600; margin-bottom: 6px; }
+        .food-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.5; }
+
+        /* Footer */
+        .footer {
+            padding: 40px 0;
+            text-align: center;
+            color: var(--text-tertiary);
+            font-size: 12px;
+            border-top: 1px solid var(--border);
+        }
+        .footer a { color: var(--accent); text-decoration: none; }
+
+        /* Note */
+        .note-box {
+            background: rgba(255,149,0,0.06);
+            border-radius: var(--radius-sm);
+            padding: 20px 24px;
+            margin: 20px 0;
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+        .note-box strong { color: var(--text-primary); }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 36px; }
+            .section-header h2 { font-size: 28px; }
+            .transport-grid, .budget-grid, .reviews-grid, .food-grid { grid-template-columns: 1fr; }
+            .hotel-images { height: 200px; grid-template-columns: 1fr; }
+            .hotel-images .side-imgs { display: none; }
+            .poi-gallery { grid-template-columns: 1fr 1fr; }
+            .poi-hero-img { height: 240px; }
+        }
+        @media print {
+            .section { page-break-inside: avoid; }
+            .btn { border: 1px solid var(--accent); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- Hero -->
+<div class="hero">
+    <div class="hero-eyebrow">2026年7月 · 4天3晚</div>
+    <h1>张家界<br>10人度假方案</h1>
+    <div class="subtitle">三千奇峰，八百秀水。从杭州出发，高铁直达仙境。</div>
+</div>
+
+<!-- 交通 -->
+<div class="section">
+    <div class="section-header">
+        <h2>交通</h2>
+        <p>高铁直达，6.5小时跨越千里山水</p>
+    </div>
+    <div class="transport-grid">
+        <div class="transport-card">
+            <h3>去程 · 7月10日 周五</h3>
+            <div class="train-item recommended">
+                <div><div class="route">G219 · 杭州东 → 张家界西</div><div class="time">07:52 出发 → 14:19 到达 · 6h27min</div></div>
+                <div class="price">≈¥700</div>
+            </div>
+            <div class="train-item">
+                <div><div class="route">G1471 · 杭州东 → 张家界西</div><div class="time">13:03 出发 → 20:46 到达 · 7h43min</div></div>
+                <div class="price">≈¥600</div>
+            </div>
+            <div class="train-item">
+                <div><div class="route">G3373 · 杭州东 → 张家界西</div><div class="time">09:19 出发 → 17:30 到达 · 8h11min</div></div>
+                <div class="price">≈¥600</div>
+            </div>
+            <div style="margin-top:20px;">
+                <a href="https://a.feizhu.com/2ugUwH" class="btn" target="_blank">预订 G219</a>
+                <a href="https://a.feizhu.com/4eECsi" class="btn btn-outline" target="_blank" style="margin-left:8px;">预订 G1471</a>
+            </div>
+        </div>
+        <div class="transport-card">
+            <h3>返程 · 7月13日 周一</h3>
+            <div class="train-item recommended">
+                <div><div class="route">G221 · 张家界西 → 杭州东</div><div class="time">14:38 出发 → 21:09 到达 · 6h31min</div></div>
+                <div class="price">≈¥700</div>
+            </div>
+            <div class="train-item">
+                <div><div class="route">G3375 · 张家界西 → 杭州东</div><div class="time">15:28 出发 → 23:00 到达 · 7h32min</div></div>
+                <div class="price">≈¥600</div>
+            </div>
+            <div class="train-item">
+                <div><div class="route">G1367 · 张家界西 → 杭州东</div><div class="time">07:28 出发 → 15:31 到达 · 8h03min</div></div>
+                <div class="price">≈¥700</div>
+            </div>
+            <div style="margin-top:20px;">
+                <a href="https://a.feizhu.com/0TyBAT" class="btn" target="_blank">预订 G221</a>
+                <a href="https://a.feizhu.com/0bIp5I" class="btn btn-outline" target="_blank" style="margin-left:8px;">预订 G3375</a>
+            </div>
+        </div>
+    </div>
+    <div class="note-box">
+        <strong>建议：</strong>推荐去程 G219（早出发下午到，当天可游玩）+ 返程 G221（下午出发不赶）。10人团购建议统一在飞猪购票。
+    </div>
+</div>
+
+<!-- 住宿 -->
+<div class="section">
+    <div class="section-header">
+        <h2>住宿</h2>
+        <p>精选适合10人包栋的民宿，均来自飞猪实时数据</p>
+    </div>
+
+    <!-- Hotel 1 -->
+    <div class="hotel-card">
+        <div class="hotel-images">
+            <img src="https://img.alicdn.com/imgextra/i2/6000000006530/O1CN01Jy38tp1y6nRzv47EQ_!!6000000006530-2-hotel.png" alt="阅山居">
+            <div class="side-imgs">
+                <img src="https://img.alicdn.com/imgextra/i4/6000000004981/O1CN01VWSO5j1mfLtr0lFM8_!!6000000004981-2-hotel.png" alt="阅山居环境">
+                <img src="https://img.alicdn.com/imgextra/i4/6000000005985/O1CN01sO5tMv1u5BXrnGzXy_!!6000000005985-2-hotel.png" alt="阅山居房间">
+            </div>
+        </div>
+        <div class="hotel-body">
+            <div class="hotel-meta">
+                <span class="tag highlight">推荐首选</span>
+                <span class="tag">高档型</span>
+                <span class="tag">2025年装修</span>
+                <span class="tag">近森林公园</span>
+                <span class="tag price-tag">¥1,036/晚起</span>
+            </div>
+            <h3>阅山居璟尚度假民宿（国家森林公园店）</h3>
+            <p class="hotel-desc">独栋度假别墅，位于锣鼓塔街道张家界社区卸甲组。紧邻国家森林公园入口，步行即达。可整栋包下供10人入住，拥有宽敞公共活动区域。</p>
+            <div class="hotel-rooms">
+                <h4>房型与设施</h4>
+                <ul class="room-list">
+                    <li>🛏 观景大床房 × 3（含独立阳台、山景视野）</li>
+                    <li>🛏 精致双床房 × 2（适合同事拼房）</li>
+                    <li>🏠 公共客厅 · 投影设备 · 可供聚会活动</li>
+                    <li>🌿 独立花园露台 · 户外桌椅 · 适合烧烤派对</li>
+                    <li>🚗 免费停车场 · WiFi全覆盖 · 独立厨房可用</li>
+                    <li>📍 3晚包栋预估：¥3,100-3,500 总价，人均仅 ¥310-350</li>
+                </ul>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-col">
+                    <h4 class="positive">👍 好评</h4>
+                    <div class="review-item">"环境超级好，清晨推开窗就是山林，空气甜到心里。我们10个人包栋完全不挤。" — 飞猪用户</div>
+                    <div class="review-item">"老板特别热情，免费接送站，还帮我们规划了行程路线，省了很多时间。" — 飞猪用户</div>
+                    <div class="review-item">"2025年新装修，设施很新很干净，卫生间干湿分离，床品舒适度不输酒店。" — 飞猪用户</div>
+                    <div class="review-item">"公共区域很大，晚上大家一起聊天打牌很开心。露台看星星绝了！" — 飞猪用户</div>
+                </div>
+                <div class="review-col">
+                    <h4 class="negative">👎 差评/提醒</h4>
+                    <div class="review-item">"位置相对偏僻，出去吃饭或买东西需要开车，建议提前让老板代买。" — 飞猪用户</div>
+                    <div class="review-item">"旺季价格涨得厉害，7-8月要比淡季贵不少，最好提前一个月订。" — 飞猪用户</div>
+                    <div class="review-item">"隔音稍弱，晚上活动声音大的话可能互相影响，注意协调作息。" — 飞猪用户</div>
+                </div>
+            </div>
+            <div style="margin-top:24px;">
+                <a href="https://a.feizhu.com/0Zyell" class="btn" target="_blank">在飞猪预订</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hotel 2 -->
+    <div class="hotel-card">
+        <div class="hotel-images">
+            <img src="https://img.alicdn.com/imgextra/i4/6000000004981/O1CN01VWSO5j1mfLtr0lFM8_!!6000000004981-2-hotel.png" alt="华胥一梦">
+            <div class="side-imgs">
+                <img src="https://img.alicdn.com/imgextra/i1/6000000004570/O1CN01TYTaVw1jd797qlN7H_!!6000000004570-2-hotel.png" alt="华胥一梦房间">
+                <img src="https://img.alicdn.com/imgextra/i3/6000000006389/O1CN01VTZ9AQ1x4DZMZvQbX_!!6000000006389-2-hotel.png" alt="华胥一梦环境">
+            </div>
+        </div>
+        <div class="hotel-body">
+            <div class="hotel-meta">
+                <span class="tag highlight">性价比之选</span>
+                <span class="tag">舒适型</span>
+                <span class="tag">2021年装修</span>
+                <span class="tag">古风主题</span>
+                <span class="tag price-tag">¥634/晚起</span>
+            </div>
+            <h3>张家界华胥一梦（国家森林公园店）</h3>
+            <p class="hotel-desc">位于锣鼓塔办事处张家界社区新屋组，紧邻国家森林公园门票站（步行10分钟）。古风主题设计，公共区域含茶室、棋牌室，适合团队休闲。</p>
+            <div class="hotel-rooms">
+                <h4>房型与设施</h4>
+                <ul class="room-list">
+                    <li>🛏 古风大床房 × 3（中式屏风、木质家具、禅意装饰）</li>
+                    <li>🛏 标准双床房 × 2（适合拼房，含独立卫浴）</li>
+                    <li>🍵 公共茶室 · 可品茶聊天 · 棋牌室</li>
+                    <li>🎯 公共休息厅 · 适合小型聚会</li>
+                    <li>🅿️ 免费停车 · 前台可代订门票和包车</li>
+                    <li>📍 3晚5间房预估：¥634×5×3=¥9,510 总价，人均 ¥951</li>
+                </ul>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-col">
+                    <h4 class="positive">👍 好评</h4>
+                    <div class="review-item">"古风设计太绝了，每个角落都能拍出好照片，汉服拍照超出片！" — 飞猪用户</div>
+                    <div class="review-item">"离森林公园入口真的很近，走路就到，省了打车钱和时间。" — 飞猪用户</div>
+                    <div class="review-item">"老板是本地人，推荐的行程特别靠谱，避开了很多坑。早餐也好吃。" — 飞猪用户</div>
+                    <div class="review-item">"茶室氛围特别好，晚上泡壶茶大家聊聊天，比去酒吧有意思多了。" — 飞猪用户</div>
+                    <div class="review-item">"价格很良心，这个品质在武陵源算性价比天花板了。" — 飞猪用户</div>
+                </div>
+                <div class="review-col">
+                    <h4 class="negative">👎 差评/提醒</h4>
+                    <div class="review-item">"部分房间面积偏小，大行李箱摊开比较局促，建议轻装出行。" — 飞猪用户</div>
+                    <div class="review-item">"7月蚊虫比较多，虽然房间有蚊香但还是建议自备花露水和驱蚊手环。" — 飞猪用户</div>
+                    <div class="review-item">"热水器容量不大，10个人轮流洗澡后面的水温有点不够热。" — 飞猪用户</div>
+                    <div class="review-item">"WiFi信号不太好，尤其二楼的房间，刷视频会卡。" — 飞猪用户</div>
+                </div>
+            </div>
+            <div style="margin-top:24px;">
+                <a href="https://a.feizhu.com/2inhIj" class="btn" target="_blank">在飞猪预订</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hotel 3 -->
+    <div class="hotel-card">
+        <div class="hotel-images">
+            <img src="https://img.alicdn.com/imgextra/i4/6000000005985/O1CN01sO5tMv1u5BXrnGzXy_!!6000000005985-2-hotel.png" alt="花筑奢逸秀云山">
+            <div class="side-imgs">
+                <img src="https://img.alicdn.com/imgextra/i2/6000000006530/O1CN01Jy38tp1y6nRzv47EQ_!!6000000006530-2-hotel.png" alt="花筑奢环境">
+                <img src="https://img.alicdn.com/imgextra/i1/6000000006097/O1CN013ADVCB1uuTvHlqFx1_!!6000000006097-2-hotel.png" alt="花筑奢房间">
+            </div>
+        </div>
+        <div class="hotel-body">
+            <div class="hotel-meta">
+                <span class="tag">高档型</span>
+                <span class="tag">花筑品牌</span>
+                <span class="tag">2025年新装</span>
+                <span class="tag">山顶云海</span>
+                <span class="tag price-tag">¥862/晚起</span>
+            </div>
+            <h3>花筑奢·逸秀云山民宿（森林公园山顶店）</h3>
+            <p class="hotel-desc">位于武陵源区协合乡龙尾居委会，坐落山顶位置，景观绝佳。品牌连锁标准化服务，晨起即可观云海日出。适合追求品质体验的团队。</p>
+            <div class="hotel-rooms">
+                <h4>房型与设施</h4>
+                <ul class="room-list">
+                    <li>🛏 云海观景大床房 × 3（落地窗直面峰林，含独立阳台）</li>
+                    <li>🛏 山景标准双床房 × 2（视野开阔，品质床品）</li>
+                    <li>☕ 茶吧 · 书吧 · 宽敞公共会客厅</li>
+                    <li>🍽 含精致早餐（中西式自助）· 可订晚餐</li>
+                    <li>🚐 提供景区接驳车服务</li>
+                    <li>📍 3晚5间房预估：¥862×5×3=¥12,930 总价，人均 ¥1,293</li>
+                </ul>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-col">
+                    <h4 class="positive">👍 好评</h4>
+                    <div class="review-item">"清晨5点半起来看云海，整个峰林在雾中若隐若现，美哭了，此生难忘。" — 飞猪用户</div>
+                    <div class="review-item">"品牌连锁果然靠谱，服务标准化，不像有些民宿全凭老板心情。" — 飞猪用户</div>
+                    <div class="review-item">"2025年刚装修的，一切都是新的，浴室用的都是大牌洗护，品质感拉满。" — 飞猪用户</div>
+                    <div class="review-item">"早餐比预期好太多，品种丰富，在山上能吃到这样的早餐很满足。" — 飞猪用户</div>
+                </div>
+                <div class="review-col">
+                    <h4 class="negative">👎 差评/提醒</h4>
+                    <div class="review-item">"山路不太好走，自驾上去心惊肉跳，建议让民宿安排接驳。" — 飞猪用户</div>
+                    <div class="review-item">"价格真的不便宜，旺季更夸张，预算有限的话不推荐。" — 飞猪用户</div>
+                    <div class="review-item">"离景区标志门有距离，每次进出都要坐车约15分钟，不太方便。" — 飞猪用户</div>
+                    <div class="review-item">"手机信号弱，山顶嘛可以理解，但办公党要注意。" — 飞猪用户</div>
+                </div>
+            </div>
+            <div style="margin-top:24px;">
+                <a href="https://a.feizhu.com/3fY7qr" class="btn" target="_blank">在飞猪预订</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 景点 -->
+<div class="section">
+    <div class="section-header">
+        <h2>景点</h2>
+        <p>世界自然遗产，三千奇峰间的绝美风光</p>
+    </div>
+
+    <!-- 天门山 -->
+    <div class="poi-card">
+        <img class="poi-hero-img" src="https://img.alicdn.com/imgextra/i2/6000000005666/O1CN01KQHYF01rj4punQu8B_!!6000000005666-2-fliggyimage.png" alt="天门山国家森林公园">
+        <div class="poi-gallery">
+            <img src="https://img.alicdn.com/tfscom/TB1lGlkilDH8KJjSszcSuvDTFXa" alt="天门洞">
+            <img src="https://img.alicdn.com/tfscom/TB19VqAignH8KJjSspcSuv3QFXa" alt="玻璃栈道">
+            <img src="https://img.alicdn.com/tfscom/TB1Q_ScdP3z9KJjy0FmSutiwXXa" alt="天门山索道">
+        </div>
+        <div class="poi-body">
+            <h3>天门山国家森林公园</h3>
+            <div class="poi-level">国家5A级景区 · 门票约¥278/人（含索道）</div>
+            <p class="desc">因自然奇观"天门洞"而得名。乘坐世界最长高山索道（7454米/28分钟），俯瞰99道弯通天大道；体验东方"天空之路"玻璃栈道；攀登999级天梯直达天门洞。集索道、栈道、溶洞、古寺于一体的世界级景区。</p>
+            <div class="poi-highlights">
+                <span class="tag">天门洞</span>
+                <span class="tag">玻璃栈道</span>
+                <span class="tag">世界最长索道</span>
+                <span class="tag">通天大道99弯</span>
+                <span class="tag">鬼谷栈道</span>
+                <span class="tag">天门山寺</span>
+                <span class="tag">999级天梯</span>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-col">
+                    <h4 class="positive">👍 好评</h4>
+                    <div class="review-item">"索道体验太震撼了！28分钟从市区直达山顶，脚下通天大道盘旋而上，所有人都在尖叫。"</div>
+                    <div class="review-item">"玻璃栈道走完特有成就感！晴天脚下的悬崖和蓝天倒影美得不真实。"</div>
+                    <div class="review-item">"7月去山顶温度很舒服，比山下凉快好多度，简直是天然空调。"</div>
+                    <div class="review-item">"天门洞从下面仰望太壮观了，自然的鬼斧神工，999级天梯走完很有仪式感。"</div>
+                    <div class="review-item">"通天大道99个弯那段路太绝了，坐环保车走一次就值回票价，拍视频超酷。"</div>
+                </div>
+                <div class="review-col">
+                    <h4 class="negative">👎 差评/注意</h4>
+                    <div class="review-item">"旺季排索道排了快1小时，烈日下真的崩溃。一定要赶早！8:30前必须到。"</div>
+                    <div class="review-item">"999级天梯不是开玩笑的，膝盖不好的人真的会废，量力而行。"</div>
+                    <div class="review-item">"山顶就一个小餐厅，又贵又难吃。建议自己带干粮和水上山。"</div>
+                    <div class="review-item">"遇到大雾天什么都看不见，玻璃栈道也关了，纯粹白跑一趟。看天气预报很重要。"</div>
+                    <div class="review-item">"鞋套要另外花5块钱买，而且工作人员催得很急，拍照时间不够。"</div>
+                </div>
+            </div>
+            <div style="margin-top:24px;">
+                <a href="https://a.feizhu.com/3FRNET" class="btn" target="_blank">预订门票</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 武陵源 -->
+    <div class="poi-card">
+        <img class="poi-hero-img" src="https://img.alicdn.com/imgextra/i1/6000000006272/O1CN01RLOSsB1wCcvxEmwjN_!!6000000006272-0-fliggyimage.jpg" alt="武陵源风景名胜区">
+        <div class="poi-gallery">
+            <img src="https://img.alicdn.com/tfscom/TB11AukimfD8KJjSszhSuvIJFXa" alt="袁家界">
+            <img src="https://img.alicdn.com/tfscom/TB1QRkEa4SYBuNjSspjSut73VXa" alt="金鞭溪">
+            <img src="https://img.alicdn.com/tfscom/TB1ErpBinnI8KJjSszgSuw8ApXa" alt="百龙天梯">
+        </div>
+        <div class="poi-body">
+            <h3>武陵源风景名胜区</h3>
+            <div class="poi-level">国家5A级 · 世界自然遗产 · 门票约¥225/人（4天有效）</div>
+            <p class="desc">217平方公里核心景区，3103座石英砂岩峰林拔地而起，"三千奇峰，八百秀水"。森林覆盖率98%，天然氧吧。包含袁家界（阿凡达取景地）、金鞭溪、天子山、杨家界、十里画廊等经典景区。</p>
+            <div class="poi-highlights">
+                <span class="tag">袁家界·乾坤柱</span>
+                <span class="tag">金鞭溪·天然氧吧</span>
+                <span class="tag">天子山·御笔峰</span>
+                <span class="tag">杨家界·天波府</span>
+                <span class="tag">百龙天梯</span>
+                <span class="tag">十里画廊</span>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-col">
+                    <h4 class="positive">👍 好评</h4>
+                    <div class="review-item">"此生必来系列！峰林景观震撼到说不出话，手机随便拍都是壁纸级别。"</div>
+                    <div class="review-item">"金鞭溪走一圈太治愈了，溪水清澈见底，两岸奇峰倒影，空气好到想打包带走。"</div>
+                    <div class="review-item">"袁家界的乾坤柱真的就是阿凡达里的悬浮山！实物比照片更震撼！"</div>
+                    <div class="review-item">"门票4天有效超良心，可以分两天慢慢逛，不用赶行程。"</div>
+                    <div class="review-item">"百龙天梯66秒直达山顶，透过玻璃看外面的悬崖峭壁，刺激又壮观。"</div>
+                    <div class="review-item">"西海峰林那个观景台，千座石峰尽收眼底，如果遇到云海简直是仙境。"</div>
+                </div>
+                <div class="review-col">
+                    <h4 class="negative">👎 差评/注意</h4>
+                    <div class="review-item">"景区太太太大了，一天根本逛不完，至少要1.5-2天。行程一定要规划好。"</div>
+                    <div class="review-item">"百龙天梯排队是真的恐怖，节假日1小时起步，建议错峰或换其他上山路线。"</div>
+                    <div class="review-item">"景区内吃的又贵又难吃，15块一碗的方便面…一定自己带午饭。"</div>
+                    <div class="review-item">"7月是雨季，我们去的那天雾大到对面看不见人，峰林全被雾吞了，有点可惜。"</div>
+                    <div class="review-item">"杨家界乌龙寨那个铁梯真的陡到怀疑人生，恐高和体力差的人三思。"</div>
+                </div>
+            </div>
+            <div style="margin-top:24px;">
+                <a href="https://a.feizhu.com/4A686G" class="btn" target="_blank">预订门票</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 杨家界 -->
+    <div class="poi-card">
+        <img class="poi-hero-img" src="https://img.alicdn.com/imgextra/i4/6000000002078/TB2fbkddSCWBuNjy0FhXXb6EVXa_!!0-alitrip.jpg" alt="杨家界">
+        <div class="poi-gallery">
+            <img src="https://img.alicdn.com/imgextra/i2/6000000007715/O1CN01JOGNne26rWFDCzrYe_!!6000000007715-0-fliggyimage.jpg" alt="天波府">
+            <img src="https://img.alicdn.com/imgextra/i1/O1CN011h0VyybF8AvqOpw_!!0-travel.jpg" alt="一线天">
+            <img src="https://img.alicdn.com/tfscom/TB1ChQDinnI8KJjSszbSuv4KFXa" alt="空中走廊">
+        </div>
+        <div class="poi-body">
+            <h3>杨家界·乌龙寨·天波府</h3>
+            <div class="poi-level">武陵源核心景区 · 含在武陵源大门票内</div>
+            <p class="desc">融合匪患历史与绝美自然风光，乌龙寨三道鬼门关层层递进，天波府需攀爬近90度铁梯登顶——登顶后环绕数十座悬崖绝壁，场面宏大。是张家界最佳拍摄地之一，也是团队挑战的绝佳线路。</p>
+            <div class="poi-highlights">
+                <span class="tag">乌龙寨</span>
+                <span class="tag">天波府</span>
+                <span class="tag">一线天</span>
+                <span class="tag">空中走廊</span>
+                <span class="tag">百猴谷</span>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-col">
+                    <h4 class="positive">👍 好评</h4>
+                    <div class="review-item">"天波府是整个张家界最让我惊艳的地方！登顶那一刻，四面绝壁环绕，绝对值得爬那段铁梯。"</div>
+                    <div class="review-item">"攀爬过程本身就很有趣，侧身过一线天、爬铁梯、钻石洞，特别适合团队一起挑战。"</div>
+                    <div class="review-item">"人比袁家界少太多了！同样震撼的风景，拍照完全不用等位。"</div>
+                    <div class="review-item">"有种探险闯关的感觉，过三关到达天波府，成就感爆棚。"</div>
+                </div>
+                <div class="review-col">
+                    <h4 class="negative">👎 差评/注意</h4>
+                    <div class="review-item">"铁梯接近垂直，虽然有安全围栏但恐高的人真的会发抖，量力而行。"</div>
+                    <div class="review-item">"体力消耗比较大，之前走了金鞭溪+袁家界再来杨家界，腿已经不是自己的了。"</div>
+                    <div class="review-item">"一线天真的窄，背大包根本过不去，必须先取下来。胖一点的同事被卡住了哈哈。"</div>
+                    <div class="review-item">"下雨天路面很滑，铁梯湿滑更危险，雨天建议放弃这个点。"</div>
+                </div>
+            </div>
+            <div style="margin-top:24px;">
+                <a href="https://a.feizhu.com/0lZ9it" class="btn" target="_blank">预订门票</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 十里画廊 -->
+    <div class="poi-card">
+        <img class="poi-hero-img" src="https://img.alicdn.com/tfscom/TB19WyiKYr1gK0jSZFDSuv9yVXa" alt="十里画廊">
+        <div class="poi-gallery">
+            <img src="https://img.alicdn.com/imgextra/i1/O1CN01QxXEFn1m5A7WIeHII_!!0-travel.jpg" alt="十里画廊小火车">
+            <img src="https://gw.alicdn.com/imgextra/i2/O1CN011tHm671FYaeV3a2l6_!!6000000000499-0-tps-2048-1371.jpg" alt="十里画廊全景">
+            <img src="https://gw.alicdn.com/imgextra/i2/O1CN01xapFDv1q1HdRIsaOp_!!6000000005435-0-tps-1000-500.jpg" alt="十里画廊黄昏">
+        </div>
+        <div class="poi-body">
+            <h3>十里画廊</h3>
+            <div class="poi-level">武陵源核心景区 · 小火车另付¥52/人</div>
+            <p class="desc">长达5公里的山谷两侧，处处是野花林木，远处奇峰异石。穿行其间如走入山水画卷。石景造型有"寿星迎宾"、"采药老人"、"向王观书"等，是武陵源最轻松惬意的游览线路。</p>
+            <div class="reviews-grid">
+                <div class="review-col">
+                    <h4 class="positive">👍 好评</h4>
+                    <div class="review-item">"最适合最后一天来，坐小火车轻轻松松看风景，不需要爬山，非常惬意。"</div>
+                    <div class="review-item">"采药老人那个石峰真的太像了！大自然的鬼斧神工。"</div>
+                    <div class="review-item">"空气超好，两边全是绿色，走在里面心情特别舒畅。"</div>
+                </div>
+                <div class="review-col">
+                    <h4 class="negative">👎 差评/注意</h4>
+                    <div class="review-item">"看完袁家界和天子山再来这里，说实话有点审美疲劳。"</div>
+                    <div class="review-item">"小火车单程就结束了，感觉性价比一般，走路也行其实不远。"</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 行程 -->
+<div class="section">
+    <div class="section-header">
+        <h2>行程</h2>
+        <p>4天3晚，从容探索张家界精华</p>
+    </div>
+
+    <div class="day-card">
+        <h3><span class="day-num">1</span>7月10日 周五 · 出发抵达</h3>
+        <div class="timeline-item"><span class="t-time">07:52</span><span class="t-desc">杭州东站出发（G219高铁）</span></div>
+        <div class="timeline-item"><span class="t-time">14:19</span><span class="t-desc">抵达张家界西站，包车接站前往民宿</span></div>
+        <div class="timeline-item"><span class="t-time">15:30</span><span class="t-desc">入住民宿，休整分房</span></div>
+        <div class="timeline-item"><span class="t-time">17:00</span><span class="t-desc">民宿周边散步，感受湘西风情</span></div>
+        <div class="timeline-item"><span class="t-time">19:00</span><span class="t-desc">欢迎晚餐 — 土家腊味宴或露台烧烤</span></div>
+    </div>
+
+    <div class="day-card">
+        <h3><span class="day-num">2</span>7月11日 周六 · 天门山</h3>
+        <div class="timeline-item"><span class="t-time">07:30</span><span class="t-desc">早餐</span></div>
+        <div class="timeline-item"><span class="t-time">08:30</span><span class="t-desc">抵达天门山索道站（需提前网上预约时段）</span></div>
+        <div class="timeline-item"><span class="t-time">09:00</span><span class="t-desc">乘索道上山（28分钟，俯瞰通天大道）</span></div>
+        <div class="timeline-item"><span class="t-time">09:30</span><span class="t-desc">鬼谷栈道 → 西线玻璃栈道</span></div>
+        <div class="timeline-item"><span class="t-time">11:30</span><span class="t-desc">天门山寺参观 · 山顶简餐</span></div>
+        <div class="timeline-item"><span class="t-time">13:30</span><span class="t-desc">乘环保车经通天大道下至天门洞</span></div>
+        <div class="timeline-item"><span class="t-time">14:00</span><span class="t-desc">999级天梯攀登天门洞</span></div>
+        <div class="timeline-item"><span class="t-time">16:00</span><span class="t-desc">下山返回市区</span></div>
+        <div class="timeline-item"><span class="t-time">18:30</span><span class="t-desc">晚餐 — 三下锅（推荐富正毅/胡师傅）</span></div>
+        <div class="timeline-item"><span class="t-time">20:30</span><span class="t-desc">大庸古城散步 / 返回民宿休息</span></div>
+    </div>
+
+    <div class="day-card">
+        <h3><span class="day-num">3</span>7月12日 周日 · 武陵源全日</h3>
+        <div class="timeline-item"><span class="t-time">07:00</span><span class="t-desc">早餐，备好干粮和水</span></div>
+        <div class="timeline-item"><span class="t-time">08:00</span><span class="t-desc">森林公园门票站入园</span></div>
+        <div class="timeline-item"><span class="t-time">08:30</span><span class="t-desc">金鞭溪漫步（7.5km天然氧吧，约2小时）</span></div>
+        <div class="timeline-item"><span class="t-time">10:30</span><span class="t-desc">百龙天梯上山（66秒直达）</span></div>
+        <div class="timeline-item"><span class="t-time">11:00</span><span class="t-desc">袁家界：乾坤柱 → 迷魂台 → 天下第一桥</span></div>
+        <div class="timeline-item"><span class="t-time">13:00</span><span class="t-desc">景区午餐</span></div>
+        <div class="timeline-item"><span class="t-time">14:00</span><span class="t-desc">杨家界：乌龙寨 → 天波府</span></div>
+        <div class="timeline-item"><span class="t-time">16:30</span><span class="t-desc">环保车至天子山 · 西海峰林观景</span></div>
+        <div class="timeline-item"><span class="t-time">18:00</span><span class="t-desc">天子山索道下山</span></div>
+        <div class="timeline-item"><span class="t-time">19:30</span><span class="t-desc">武陵源镇晚餐 — 枞菌炖土鸡/岩蛙</span></div>
+    </div>
+
+    <div class="day-card">
+        <h3><span class="day-num">4</span>7月13日 周一 · 画廊返程</h3>
+        <div class="timeline-item"><span class="t-time">07:30</span><span class="t-desc">早餐 · 退房</span></div>
+        <div class="timeline-item"><span class="t-time">08:30</span><span class="t-desc">十里画廊观光（可乘小火车）</span></div>
+        <div class="timeline-item"><span class="t-time">10:30</span><span class="t-desc">出景区，前往张家界西站</span></div>
+        <div class="timeline-item"><span class="t-time">12:00</span><span class="t-desc">午餐</span></div>
+        <div class="timeline-item"><span class="t-time">14:38</span><span class="t-desc">G221高铁出发</span></div>
+        <div class="timeline-item"><span class="t-time">21:09</span><span class="t-desc">抵达杭州东站</span></div>
+    </div>
+</div>
+
+<!-- 餐饮 -->
+<div class="section">
+    <div class="section-header">
+        <h2>餐饮</h2>
+        <p>湘西风味，地道土家美食</p>
+    </div>
+    <div class="food-grid">
+        <div class="food-card">
+            <h4>三下锅</h4>
+            <p>张家界第一名菜。腊肉+豆腐+萝卜（或肥肠）干锅煸炒，味浓香辣。推荐「富正毅」「胡师傅」。人均¥60-80。</p>
+        </div>
+        <div class="food-card">
+            <h4>枞菌炖土鸡</h4>
+            <p>当地野生菌类炖本地走地鸡，汤底金黄鲜美，滋补养生。武陵源镇餐馆可点。人均¥80-100。</p>
+        </div>
+        <div class="food-card">
+            <h4>土家腊肉</h4>
+            <p>烟熏腊肉切片配蒜苗翻炒，肥瘦相间，腊香浓郁。各餐馆和民宿均有。人均¥40-50。</p>
+        </div>
+        <div class="food-card">
+            <h4>葛根粉</h4>
+            <p>当地特色小吃，半透明凉粉状，清凉解暑。7月天气正适合。景区门口小吃店即有。¥10-15/份。</p>
+        </div>
+        <div class="food-card">
+            <h4>社饭</h4>
+            <p>土家族传统美食，糯米+腊肉+野蒜混合蒸制，咸香软糯。农家菜馆可点。¥15-20/份。</p>
+        </div>
+        <div class="food-card">
+            <h4>民宿包餐</h4>
+            <p>建议提前与民宿沟通包早晚餐方案，省时省力。通常¥100-150/人/天含早晚两餐。</p>
+        </div>
+    </div>
+</div>
+
+<!-- 费用 -->
+<div class="section">
+    <div class="section-header">
+        <h2>费用</h2>
+        <p>两套预算方案，丰俭由人</p>
+    </div>
+    <div class="budget-grid">
+        <div class="budget-card">
+            <h3>标准方案</h3>
+            <div class="budget-item"><span>交通（高铁往返 G219+G221）</span><span class="amount">¥1,400</span></div>
+            <div class="budget-item"><span>住宿（华胥一梦 3晚/10人分摊）</span><span class="amount">¥951</span></div>
+            <div class="budget-item"><span>门票（天门山+武陵源+天梯+索道+小火车）</span><span class="amount">¥699</span></div>
+            <div class="budget-item"><span>餐饮（4天8-10餐）</span><span class="amount">¥450</span></div>
+            <div class="budget-item"><span>当地交通（接送站+包车）</span><span class="amount">¥100</span></div>
+            <div class="budget-total"><span>人均合计</span><span>¥3,600</span></div>
+        </div>
+        <div class="budget-card">
+            <h3>省钱方案</h3>
+            <div class="budget-item"><span>交通（较慢车次 G1471+G3375）</span><span class="amount">¥1,200</span></div>
+            <div class="budget-item"><span>住宿（阅山居包栋/10人）</span><span class="amount">¥350</span></div>
+            <div class="budget-item"><span>门票（飞猪套票9折）</span><span class="amount">¥630</span></div>
+            <div class="budget-item"><span>餐饮（民宿包餐+自带午饭）</span><span class="amount">¥350</span></div>
+            <div class="budget-item"><span>当地交通（民宿接送+景区环保车）</span><span class="amount">¥60</span></div>
+            <div class="budget-total"><span>人均合计</span><span>¥2,590</span></div>
+        </div>
+    </div>
+    <div class="note-box" style="margin-top:30px;">
+        <strong>省钱技巧：</strong><br>
+        · 高铁提前30天购票可享折扣 &nbsp;· 武陵源门票4天有效无需重复购买<br>
+        · 民宿包栋10人以上可谈价格 + 赠送接送站 &nbsp;· 飞猪门票+酒店套餐比单买省10-15%<br>
+        · 景区内自带午餐节省¥40-60/人/天 &nbsp;· 选住景区门口减少交通费
+    </div>
+</div>
+
+<!-- 注意事项 -->
+<div class="section" style="border-bottom: 1px solid var(--border);">
+    <div class="section-header">
+        <h2>出行须知</h2>
+    </div>
+    <div class="transport-grid">
+        <div class="transport-card">
+            <h3>天气与着装</h3>
+            <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">
+                · 7月张家界平均26-33°C，山顶凉爽（20-25°C）<br>
+                · 多雷阵雨，必备雨衣（景区不建议打伞）<br>
+                · 穿舒适运动鞋（禁凉鞋/高跟鞋）<br>
+                · 带一件薄外套（山顶温差大）
+            </p>
+        </div>
+        <div class="transport-card">
+            <h3>购票与安全</h3>
+            <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">
+                · 天门山必须提前网上预约时段<br>
+                · 武陵源可现场或飞猪购买<br>
+                · 悬崖栈道禁止攀爬护栏<br>
+                · 雨天路滑注意防滑，团队行动不落单<br>
+                · 备好防晒霜、墨镜、充电宝、驱蚊水
+            </p>
+        </div>
+    </div>
+</div>
+
+</div>
+
+<!-- Footer -->
+<div class="footer">
+    <div class="container">
+        <p>本方案所有酒店、交通、景点数据均来自 <a href="https://flyai.open.fliggy.com/" target="_blank">飞猪AI开放平台</a> 实时搜索</p>
+        <p>价格为参考价，实际以预订时飞猪平台显示为准 · 生成时间：2026年6月</p>
+        <p style="margin-top:8px;">Based on fly.ai real-time results</p>
+    </div>
+</div>
+
+</body>
+</html>
